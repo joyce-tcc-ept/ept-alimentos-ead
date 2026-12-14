@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Boas Práticas — A Cozinha Doméstica como Espaço de Aprendizagem</title>
+<style>
+:root {
+  --bg:#0f172a; --surface:#1e293b; --surface2:#334155;
+  --text:#e2e8f0; --text2:#94a3b8; --accent:#10b981;
+  --accent2:#059669; --blue:#3b82f6; --red:#ef4444;
+  --yellow:#f59e0b; --orange:#f97316; --cyan:#06b6d4;
+  --purple:#8b5cf6; --lime:#84cc16;
+  --radius:12px; --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── HEADER ── */
+.header{
+  background:linear-gradient(135deg,#064e3b 0%,#0f172a 100%);
+  padding:1.4rem 2rem;display:flex;align-items:center;gap:1.5rem;
+  border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100;
+}
+.header-brand{display:flex;align-items:center;gap:.8rem}
+.header-logo{
+  width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;
+}
+.header h1{font-size:1.25rem;font-weight:700;letter-spacing:-.5px;line-height:1.3}
+.header h1 span{color:var(--accent)}
+.header-sub{font-size:.72rem;color:var(--text2);margin-top:2px}
+.header-meta{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.header-badge{
+  display:flex;align-items:center;gap:5px;font-size:.68rem;padding:5px 12px;
+  border-radius:20px;font-weight:600;background:rgba(16,185,129,.12);color:var(--accent);
+  border:1px solid rgba(16,185,129,.25);
+}
+.print-btn{
+  display:flex;align-items:center;gap:5px;background:rgba(15,23,42,.85);
+  border:1px solid rgba(16,185,129,.3);color:var(--accent);padding:7px 14px;
+  border-radius:8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.print-btn:hover{background:rgba(16,185,129,.15);border-color:var(--accent);color:#fff}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:0;padding:0 2rem;background:var(--surface);border-bottom:2px solid var(--surface2);overflow-x:auto}
+.tab{
+  padding:.75rem 1.4rem;font-size:.78rem;font-weight:600;color:var(--text2);
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;
+  transition:all .2s;letter-spacing:.3px;white-space:nowrap;
+}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-icon{margin-right:6px}
+
+/* ── MAIN ── */
+.main{padding:1.5rem 2rem 3rem;max-width:1400px;margin:0 auto}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* ── KPI ROW ── */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1.5rem}
+.kpi{background:var(--surface);border-radius:var(--radius);padding:1.2rem;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:var(--radius) 0 0 var(--radius)}
+.kpi.kpi-green::before{background:var(--accent)}
+.kpi.kpi-blue::before{background:var(--blue)}
+.kpi.kpi-yellow::before{background:var(--yellow)}
+.kpi.kpi-red::before{background:var(--red)}
+.kpi.kpi-purple::before{background:var(--purple)}
+.kpi.kpi-cyan::before{background:var(--cyan)}
+.kpi-label{font-size:.7rem;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.kpi-value{font-size:1.5rem;font-weight:700;margin:4px 0}
+.kpi-detail{font-size:.72rem;color:var(--text2)}
+
+/* ── SECTION ── */
+.section-title{font-size:1.05rem;font-weight:700;margin:1.8rem 0 1rem;display:flex;align-items:center;gap:.5rem}
+.section-title .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border-radius:var(--radius);padding:1.4rem;border:1px solid rgba(255,255,255,.06);margin-bottom:1rem}
+.card-title{font-size:.92rem;font-weight:700;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.card p,.card li{font-size:.82rem;color:var(--text);line-height:1.7}
+.card ul,.card ol{padding-left:1.3rem;margin:.5rem 0}
+.card li{margin-bottom:.4rem}
+
+/* ── GRID ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.full-width{grid-column:1/-1}
+
+/* ── ALERT ── */
+.alert{display:flex;align-items:flex-start;gap:.8rem;padding:.9rem 1.1rem;border-radius:8px;font-size:.8rem;margin-bottom:.8rem}
+.alert.warning{background:rgba(245,158,11,.08);border-left:3px solid var(--yellow)}
+.alert.info{background:rgba(59,130,246,.08);border-left:3px solid var(--blue)}
+.alert.success{background:rgba(16,185,129,.08);border-left:3px solid var(--accent)}
+.alert.danger{background:rgba(239,68,68,.08);border-left:3px solid var(--red)}
+.alert-title{font-weight:700;font-size:.82rem}
+.alert-desc{color:var(--text2);font-size:.74rem;margin-top:3px}
+
+/* ── BADGE ── */
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:600}
+.badge-green{background:rgba(16,185,129,.15);color:var(--accent)}
+.badge-blue{background:rgba(59,130,246,.15);color:var(--blue)}
+.badge-yellow{background:rgba(245,158,11,.15);color:var(--yellow)}
+.badge-red{background:rgba(239,68,68,.15);color:var(--red)}
+.badge-purple{background:rgba(139,92,246,.15);color:var(--purple)}
+.badge-cyan{background:rgba(6,182,212,.15);color:var(--cyan)}
+
+/* ── STEP CARDS ── */
+.step-card{
+  background:var(--surface);border-radius:var(--radius);padding:1.3rem;
+  border:1px solid rgba(255,255,255,.06);margin-bottom:1rem;position:relative;
+  border-left:4px solid var(--accent);
+}
+.step-card.step-blue{border-left-color:var(--blue)}
+.step-card.step-yellow{border-left-color:var(--yellow)}
+.step-card.step-red{border-left-color:var(--red)}
+.step-card.step-purple{border-left-color:var(--purple)}
+.step-number{
+  position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fff;
+}
+.step-green .step-number{background:var(--accent)}
+.step-blue .step-number{background:var(--blue)}
+.step-yellow .step-number{background:var(--yellow)}
+.step-red .step-number{background:var(--red)}
+.step-purple .step-number{background:var(--purple)}
+.step-title{font-size:.88rem;font-weight:700;margin-bottom:.6rem;padding-left:.5rem}
+.step-body{font-size:.8rem;line-height:1.7;padding-left:.5rem}
+.step-body ul{padding-left:1.3rem;margin:.4rem 0}
+.step-body li{margin-bottom:.3rem}
+
+/* ── KEY CARD (5 chaves) ── */
+.key-card{
+  background:var(--surface);border-radius:var(--radius);padding:1.5rem;
+  border:1px solid rgba(255,255,255,.06);margin-bottom:1.2rem;
+  position:relative;overflow:hidden;
+}
+.key-card::after{
+  content:attr(data-key);position:absolute;top:10px;right:15px;
+  font-size:3rem;font-weight:900;opacity:.06;color:var(--text);
+}
+.key-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.key-icon{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:1.6rem;flex-shrink:0;
+}
+.key-name{font-size:1rem;font-weight:700}
+.key-sub{font-size:.74rem;color:var(--text2);margin-top:2px}
+.key-body{font-size:.8rem;line-height:1.7}
+.key-body h4{font-size:.82rem;font-weight:700;margin:1rem 0 .4rem;color:var(--accent)}
+.key-body ul{padding-left:1.3rem;margin:.4rem 0}
+.key-body li{margin-bottom:.35rem}
+
+/* ── TABLE ── */
+.table-wrapper{border-radius:var(--radius);overflow:auto;max-height:600px;border:1px solid rgba(255,255,255,.06)}
+.data-table{width:100%;border-collapse:collapse;font-size:.78rem;background:var(--surface)}
+.data-table th{background:var(--surface2);padding:10px 14px;text-align:left;font-weight:600;color:var(--text2);text-transform:uppercase;font-size:.68rem;letter-spacing:.5px;position:sticky;top:0;z-index:1}
+.data-table td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top}
+.data-table tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ── CHECKLIST ── */
+.checklist{list-style:none;padding:0}
+.checklist li{
+  display:flex;align-items:flex-start;gap:.6rem;padding:.5rem 0;
+  font-size:.8rem;border-bottom:1px solid rgba(255,255,255,.04);
+}
+.checklist li:last-child{border-bottom:none}
+.check-icon{flex-shrink:0;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;margin-top:2px}
+
+/* ── MOMENTO PEDAGÓGICO ── */
+.momento{
+  background:var(--surface);border-radius:var(--radius);padding:1.5rem;
+  border:1px solid rgba(255,255,255,.06);margin-bottom:1rem;
+}
+.momento-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.momento-num{
+  width:40px;height:40px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;font-weight:800;color:#fff;flex-shrink:0;
+}
+.momento-title{font-size:.95rem;font-weight:700}
+.momento-desc{font-size:.74rem;color:var(--text2);margin-top:2px}
+.momento-body{font-size:.8rem;line-height:1.7}
+.momento-body ul{padding-left:1.3rem;margin:.5rem 0}
+.momento-body li{margin-bottom:.35rem}
+
+/* ── MODULO CARD ── */
+.modulo-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.06);margin-bottom:1.2rem;overflow:hidden;
+}
+.modulo-header{
+  padding:1rem 1.3rem;cursor:pointer;display:flex;align-items:center;
+  justify-content:space-between;transition:background .2s;
+}
+.modulo-header:hover{background:rgba(255,255,255,.02)}
+.modulo-header h3{font-size:.88rem;font-weight:700;display:flex;align-items:center;gap:.6rem}
+.modulo-toggle{font-size:1.2rem;color:var(--text2);transition:transform .3s}
+.modulo-body{padding:0 1.3rem 1.3rem;display:none}
+.modulo-body.open{display:block}
+.modulo-card.open .modulo-toggle{transform:rotate(180deg)}
+
+/* ── RUBRIC ── */
+.rubric-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden}
+.rubric-cell{padding:.8rem;font-size:.74rem;line-height:1.5;border-right:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.rubric-cell:nth-child(4n){border-right:none}
+.rubric-header{background:var(--surface2);font-weight:700;text-transform:uppercase;font-size:.68rem;letter-spacing:.5px;color:var(--text2)}
+.rubric-label{background:rgba(16,185,129,.06);font-weight:600;color:var(--accent)}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:2rem;font-size:.7rem;color:var(--text2);border-top:1px solid var(--surface2);margin-top:2rem}
+.footer a{color:var(--accent)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .header{padding:1rem;flex-wrap:wrap}
+  .main{padding:1rem}
+  .tabs{padding:0 1rem}
+  .rubric-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .kpi-row{grid-template-columns:1fr}
+  .rubric-grid{grid-template-columns:1fr}
+  .header-meta{display:none}
+}
+
+@media print{
+  .header{position:relative}
+  .tabs,.print-btn{display:none}
+  .tab-content{display:block!important;page-break-before:always}
+  .tab-content:first-of-type{page-break-before:avoid}
+  body{background:#fff;color:#1a1a1a}
+  .card,.kpi,.key-card,.momento,.step-card,.modulo-card{background:#f8f9fa;border:1px solid #ddd}
+}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(16,185,129,.25);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- HEADER                                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">🍳</div>
+    <div>
+      <h1>Manual de <span>Boas Práticas</span></h1>
+      <div class="header-sub">A Cozinha Doméstica como Espaço de Aprendizagem na EPT a Distância</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="header-badge">📋 RDC 216/2004 · CNE/CP 1/2021</div>
+    <button class="print-btn" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- TABS                                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="tabs">
+  <div class="tab active" data-tab="apresentacao"><span class="tab-icon">📖</span>Apresentação</div>
+  <div class="tab" data-tab="marco-legal"><span class="tab-icon">⚖️</span>Marco Legal</div>
+  <div class="tab" data-tab="cinco-chaves"><span class="tab-icon">🔑</span>5 Chaves da OMS</div>
+  <div class="tab" data-tab="sequencia"><span class="tab-icon">🎯</span>Sequência Didática</div>
+  <div class="tab" data-tab="atividades"><span class="tab-icon">📝</span>Atividades</div>
+  <div class="tab" data-tab="avaliacao"><span class="tab-icon">📊</span>Avaliação</div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ABA 1 — APRESENTAÇÃO                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="tab-content active" id="apresentacao">
+
+  <div class="kpi-row">
+    <div class="kpi kpi-green">
+      <div class="kpi-label">Base Legal</div>
+      <div class="kpi-value">RDC 216</div>
+      <div class="kpi-detail">Anvisa — Boas Práticas para Serviços de Alimentação (2004)</div>
+    </div>
+    <div class="kpi kpi-blue">
+      <div class="kpi-label">Diretriz Educacional</div>
+      <div class="kpi-value">CNE/CP 1</div>
+      <div class="kpi-detail">Diretrizes Curriculares Nacionais para a EPT (2021)</div>
+    </div>
+    <div class="kpi kpi-yellow">
+      <div class="kpi-label">Referência Internacional</div>
+      <div class="kpi-value">5 Chaves</div>
+      <div class="kpi-detail">OMS — Cinco Chaves para uma Alimentação Mais Segura (2006)</div>
+    </div>
+    <div class="kpi kpi-purple">
+      <div class="kpi-label">Abordagem Pedagógica</div>
+      <div class="kpi-value">3 Momentos</div>
+      <div class="kpi-detail">Delizoicov, Angotti & Pernambuco (2009)</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--accent)"></span> O que é este Manual</div>
+      <p>Este manual é um recurso pedagógico destinado a estudantes e docentes da <strong>Educação Profissional e Tecnológica (EPT) a distância</strong>. Ele apresenta princípios, estratégias e atividades para o ensino de <strong>boas práticas de manipulação de alimentos</strong>, utilizando a <strong>cozinha doméstica</strong> como espaço contextualizado e complementar de aprendizagem.</p>
+      <br>
+      <p>O manual <strong>não substitui</strong> laboratórios, cozinhas pedagógicas ou ambientes profissionais. Seu propósito é oferecer caminhos pedagógicos que conectem os conhecimentos técnico-científicos a situações reconhecíveis do cotidiano do estudante, respeitando as condições de segurança, acessibilidade e mediação próprias da EaD.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--blue)"></span> A quem se destina</div>
+      <ul>
+        <li><strong>Estudantes de cursos técnicos e tecnológicos</strong> na área de Alimentos, em modalidade a distância, que desejam articular teoria e prática em seu ambiente doméstico</li>
+        <li><strong>Docentes e tutores da EPT</strong> que buscam estratégias pedagógicas para conteúdos de natureza prática na EaD</li>
+        <li><strong>Coordenadores de cursos</strong> que planejam componentes curriculares envolvendo segurança dos alimentos na modalidade a distância</li>
+        <li><strong>Profissionais da área de Alimentos</strong> que desejam revisar fundamentos de boas práticas aplicáveis ao ambiente doméstico</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--yellow)"></span> Estrutura do Manual</div>
+    <div class="grid-3">
+      <div class="alert info">
+        <div>
+          <div class="alert-title">⚖️ Marco Legal</div>
+          <div class="alert-desc">Fundamentos da RDC 216/2004 e da Resolução CNE/CP 1/2021 — o que dizem as normas e como elas orientam este manual</div>
+        </div>
+      </div>
+      <div class="alert success">
+        <div>
+          <div class="alert-title">🔑 5 Chaves da OMS</div>
+          <div class="alert-desc">Os cinco princípios universais de segurança alimentar adaptados para o contexto da cozinha doméstica como espaço educacional</div>
+        </div>
+      </div>
+      <div class="alert warning">
+        <div>
+          <div class="alert-title">🎯 Sequência Didática</div>
+          <div class="alert-desc">Organização pedagógica baseada nos Três Momentos Pedagógicos para cada módulo de aprendizagem</div>
+        </div>
+      </div>
+      <div class="alert info">
+        <div>
+          <div class="alert-title">📝 Atividades Práticas</div>
+          <div class="alert-desc">Roteiros de atividades contextualizadas, acessíveis e de baixo risco para realização no ambiente doméstico</div>
+        </div>
+      </div>
+      <div class="alert success">
+        <div>
+          <div class="alert-title">📊 Avaliação</div>
+          <div class="alert-desc">Critérios avaliativos, rubricas e instrumentos para acompanhamento formativo da aprendizagem</div>
+        </div>
+      </div>
+      <div class="alert warning">
+        <div>
+          <div class="alert-title">📚 Referências</div>
+          <div class="alert-desc">Base bibliográfica e documental completa que fundamenta cada orientação apresentada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert danger" style="margin-top:1rem">
+    <div>
+      <div class="alert-title">⚠️ Limites e cuidados importantes</div>
+      <div class="alert-desc">
+        As atividades propostas neste manual são de <strong>baixo risco</strong> e não envolvem procedimentos que exijam equipamentos profissionais ou que representem perigo sanitário. Nenhuma atividade substitui a experiência em laboratório ou cozinha pedagógica supervisionada. Estudantes que não disponham de condições adequadas em suas residências encontrarão alternativas em cada módulo. Este manual não tem finalidade de inspeção ou avaliação sanitária das cozinhas residenciais.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Princípios orientadores</div>
+    <div class="grid-2">
+      <div>
+        <p><strong>Da EPT (Resolução CNE/CP 1/2021):</strong></p>
+        <ul>
+          <li>Articulação entre trabalho, ciência, cultura e tecnologia</li>
+          <li>Trabalho como princípio educativo — compreender o sentido das ações profissionais</li>
+          <li>Formação integral — além da mera execução de tarefas</li>
+          <li>Contextualização e relação com o mundo do trabalho</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Da EaD e da mediação pedagógica:</strong></p>
+        <ul>
+          <li>Mediação intencional — não apenas disponibilização de conteúdos</li>
+          <li>Contextualização das situações de aprendizagem</li>
+          <li>Respeito à diversidade de condições dos estudantes</li>
+          <li>Articulação entre conhecimento técnico e situações concretas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ABA 2 — MARCO LEGAL                                       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="marco-legal">
+
+  <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Fundamentos Normativos</div>
+
+  <div class="grid-2">
+
+    <!-- RDC 216/2004 -->
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--red)"></span> RDC nº 216/2004 — Anvisa</div>
+      <p><strong>Regulamento Técnico de Boas Práticas para Serviços de Alimentação</strong></p>
+      <br>
+      <p>A Resolução da Diretoria Colegiada nº 216, de 15 de setembro de 2004, da Agência Nacional de Vigilância Sanitária (Anvisa), estabelece procedimentos de boas práticas para serviços de alimentação, visando garantir condições higiênico-sanitárias dos alimentos preparados.</p>
+      <br>
+      <div class="alert warning">
+        <div>
+          <div class="alert-title">Campo de aplicação</div>
+          <div class="alert-desc">A RDC 216/2004 aplica-se aos <strong>serviços de alimentação</strong> (cantinas, bufês, comissarias, confeitarias, cozinhas industriais, lanchonetes, padarias, pastelarias, restaurantes, rotisserias e congêneres). <strong>Não se aplica diretamente às cozinhas residenciais.</strong> Neste manual, seus princípios são utilizados como <strong>referência técnico-profissional para fins educacionais</strong>, não como instrumento de inspeção doméstica.</div>
+        </div>
+      </div>
+
+      <p style="margin-top:.8rem"><strong>Eixos regulamentados pela RDC 216:</strong></p>
+      <ul>
+        <li><strong>Edificação, instalações, equipamentos, móveis e utensílios</strong> — condições estruturais e de manutenção</li>
+        <li><strong>Higienização de instalações, equipamentos, móveis e utensílios</strong> — frequência, produtos e procedimentos</li>
+        <li><strong>Controle integrado de vetores e pragas urbanas</strong> — ações preventivas e corretivas</li>
+        <li><strong>Abastecimento de água</strong> — potabilidade e reservatórios</li>
+        <li><strong>Manejo de resíduos</strong> — coleta, armazenamento e descarte</li>
+        <li><strong>Manipuladores</strong> — saúde, higiene pessoal, capacitação</li>
+        <li><strong>Matérias-primas, ingredientes e embalagens</strong> — recebimento, armazenamento, seleção</li>
+        <li><strong>Preparação do alimento</strong> — descongelamento, cocção, reaquecimento, resfriamento</li>
+        <li><strong>Armazenamento e transporte</strong> — temperaturas, condições, prazos</li>
+        <li><strong>Documentação e registro</strong> — POP (Procedimentos Operacionais Padronizados)</li>
+      </ul>
+    </div>
+
+    <!-- CNE/CP 1/2021 -->
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--blue)"></span> Resolução CNE/CP nº 1/2021</div>
+      <p><strong>Diretrizes Curriculares Nacionais Gerais para a Educação Profissional e Tecnológica</strong></p>
+      <br>
+      <p>Publicada em 5 de janeiro de 2021 pelo Conselho Nacional de Educação, esta resolução define as diretrizes para organização, planejamento, desenvolvimento e avaliação da EPT em todas as suas formas — presencial e a distância.</p>
+      <br>
+
+      <p><strong>Princípios norteadores da EPT:</strong></p>
+      <ul>
+        <li><strong>Trabalho como princípio educativo</strong> — a formação profissional deve possibilitar ao estudante compreender os fundamentos científicos e tecnológicos dos processos que executa (Ciavatta, 2019)</li>
+        <li><strong>Pesquisa como princípio pedagógico</strong> — estímulo à atitude investigativa e à capacidade de problematizar situações</li>
+        <li><strong>Articulação entre educação, trabalho, ciência, cultura e tecnologia</strong> — formação que supera a mera execução técnica</li>
+        <li><strong>Indissociabilidade entre teoria e prática</strong> — conhecimentos teóricos articulados a situações concretas do mundo do trabalho</li>
+        <li><strong>Interdisciplinaridade</strong> — diálogo entre diferentes saberes na compreensão da realidade profissional</li>
+      </ul>
+
+      <div class="alert info" style="margin-top:1rem">
+        <div>
+          <div class="alert-title">EPT e EaD</div>
+          <div class="alert-desc">A Resolução CNE/CP 1/2021 inclui expressamente a organização, o planejamento, o desenvolvimento e a avaliação da EPT <strong>presencial e a distância</strong>, reconhecendo a necessidade de estratégias pedagógicas adequadas a cada modalidade. No contexto da EaD, isso implica pensar mediações que superem a simples disponibilização de conteúdos e estabeleçam relações significativas entre conhecimento técnico e situações de trabalho.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title"><span class="dot" style="background:var(--yellow)"></span> Conceitos-chave da RDC 216/2004 — Adaptação Pedagógica</div>
+
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:18%">Conceito (RDC 216)</th>
+          <th style="width:35%">Definição normativa</th>
+          <th style="width:35%">Adaptação para a cozinha doméstica (finalidade educacional)</th>
+          <th style="width:12%">Chave OMS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Boas Práticas</strong></td>
+          <td>Procedimentos que devem ser adotados por serviços de alimentação a fim de garantir a qualidade higiênico-sanitária e a conformidade dos alimentos com a legislação sanitária</td>
+          <td>Conjunto de hábitos e procedimentos que o estudante pode observar, analisar e praticar no preparo doméstico de alimentos, compreendendo os fundamentos que os sustentam</td>
+          <td><span class="badge badge-green">Todas</span></td>
+        </tr>
+        <tr>
+          <td><strong>Contaminação</strong></td>
+          <td>Presença de substâncias ou agentes estranhos, de origem biológica, química ou física, que sejam considerados nocivos ou não à saúde humana</td>
+          <td>Situação observável na cozinha doméstica: alimentos sem proteção, contato entre crus e cozidos, uso de produtos químicos próximos a alimentos</td>
+          <td><span class="badge badge-blue">Chaves 1, 2</span></td>
+        </tr>
+        <tr>
+          <td><strong>Higienização</strong></td>
+          <td>Operação que compreende duas etapas: limpeza e, quando necessária, a desinfecção</td>
+          <td>Lavagem de mãos, limpeza de superfícies, higienização de frutas e hortaliças — procedimentos demonstráveis e praticáveis no ambiente doméstico</td>
+          <td><span class="badge badge-green">Chave 1</span></td>
+        </tr>
+        <tr>
+          <td><strong>Manipulador de alimentos</strong></td>
+          <td>Qualquer pessoa do serviço de alimentação que entra em contato direto ou indireto com o alimento</td>
+          <td>O próprio estudante e as pessoas que preparam alimentos em sua residência — papel que permite reflexão sobre saúde, higiene pessoal e hábitos</td>
+          <td><span class="badge badge-yellow">Chaves 1, 3</span></td>
+        </tr>
+        <tr>
+          <td><strong>Controle de temperaturas</strong></td>
+          <td>Alimentos preparados mantidos a temperaturas superiores a 60°C ou inferiores a 5°C; cocção até que todas as partes atinjam 70°C</td>
+          <td>Observação das condições de refrigeração doméstica, cocção e reaquecimento — sem necessidade de equipamentos profissionais, usando referências sensoriais quando termômetro não estiver disponível</td>
+          <td><span class="badge badge-purple">Chaves 3, 4</span></td>
+        </tr>
+        <tr>
+          <td><strong>Matérias-primas</strong></td>
+          <td>Inspeção e aprovação na recepção; armazenamento em condições adequadas de temperatura, umidade e organização</td>
+          <td>Avaliação de rótulos, datas de validade, condições de armazenamento na geladeira e despensa doméstica — exercícios de observação e análise crítica</td>
+          <td><span class="badge badge-cyan">Chave 5</span></td>
+        </tr>
+        <tr>
+          <td><strong>POP</strong></td>
+          <td>Procedimento Operacional Padronizado — instrução sequencial para realização de operações rotineiras e específicas</td>
+          <td>Elaboração de roteiros simplificados pelo estudante, descrevendo procedimentos domésticos — exercício de sistematização e registro profissional</td>
+          <td><span class="badge badge-green">Todas</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title" style="margin-top:2rem"><span class="dot" style="background:var(--accent)"></span> Articulação entre as normas e este manual</div>
+
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <p><strong>Da RDC 216/2004, este manual extrai:</strong></p>
+        <ul>
+          <li>Os <strong>conteúdos técnicos</strong> (higienização, controle de temperaturas, contaminação cruzada, armazenamento, manipulador)</li>
+          <li>Os <strong>procedimentos de referência</strong> para boas práticas</li>
+          <li>A lógica de <strong>Procedimentos Operacionais Padronizados</strong> como exercício formativo</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Da Resolução CNE/CP 1/2021, este manual extrai:</strong></p>
+        <ul>
+          <li>A orientação para que a formação <strong>articule teoria e prática</strong></li>
+          <li>O princípio de que o estudante deve <strong>compreender o sentido</strong> das ações profissionais, não apenas reproduzi-las</li>
+          <li>A legitimação da <strong>EaD como modalidade</strong> para a EPT, com suas estratégias próprias de mediação</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ABA 3 — 5 CHAVES DA OMS                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="cinco-chaves">
+
+  <div class="section-title"><span class="dot" style="background:var(--accent)"></span> As Cinco Chaves para uma Alimentação Mais Segura (OMS, 2006)</div>
+
+  <div class="card" style="margin-bottom:1.5rem">
+    <p>A Organização Mundial da Saúde sistematizou cinco princípios destinados à promoção da manipulação segura dos alimentos. Esses princípios constituem a espinha dorsal deste manual, sendo utilizados como eixos organizadores dos conteúdos e das atividades pedagógicas — articulados aos fundamentos da RDC 216/2004 e aos princípios da EPT.</p>
+  </div>
+
+  <!-- CHAVE 1 -->
+  <div class="key-card" data-key="01">
+    <div class="key-header">
+      <div class="key-icon" style="background:linear-gradient(135deg,#10b981,#059669)">🧼</div>
+      <div>
+        <div class="key-name">Chave 1 — Mantenha a Limpeza</div>
+        <div class="key-sub">Higienização de mãos, superfícies, utensílios e alimentos</div>
+      </div>
+      <span class="badge badge-green" style="margin-left:auto">Fundamental</span>
+    </div>
+    <div class="key-body">
+      <p><strong>Princípio OMS:</strong> Lave as mãos antes de manipular alimentos e frequentemente durante a preparação. Lave as mãos após ir ao banheiro. Lave e desinfete todas as superfícies e equipamentos utilizados na preparação. Proteja os alimentos e as áreas de cozinha de insetos, animais de estimação e outros animais.</p>
+
+      <h4>Conexão com a RDC 216/2004</h4>
+      <ul>
+        <li><strong>Higienização:</strong> compreende limpeza e, quando necessária, desinfecção (Art. 4.1)</li>
+        <li><strong>Manipuladores:</strong> devem lavar cuidadosamente as mãos ao chegar ao trabalho, antes e após manipular alimentos, após qualquer interrupção, após tocar materiais contaminados, após usar os sanitários (Art. 4.6.2)</li>
+        <li><strong>Anti-sepsia:</strong> as instruções de lavagem devem estar acessíveis (Art. 4.6.3)</li>
+      </ul>
+
+      <h4>Adaptação para a cozinha doméstica</h4>
+      <ul>
+        <li>Lavagem correta das mãos: molhar, ensaboar, friccionar por 20 segundos (dorso, entre dedos, unhas, punhos), enxaguar e secar com papel ou pano limpo</li>
+        <li>Limpeza de bancadas e tábuas antes e após o preparo</li>
+        <li>Separação de panos de prato (alimentos) e panos de limpeza (superfícies)</li>
+        <li>Higienização de frutas e hortaliças: lavagem em água corrente e imersão em solução clorada (1 colher de sopa de hipoclorito de sódio 2,5% por litro de água, por 15 minutos, seguido de enxágue)</li>
+        <li>Manutenção de lixeiras tampadas e distantes da área de preparo</li>
+      </ul>
+
+      <h4>O que o estudante deve compreender</h4>
+      <p>A higienização não é um ritual mecânico — é uma barreira contra microrganismos patogênicos. Compreender <em>por que</em> e <em>quando</em> higienizar permite tomar decisões fundamentadas em qualquer contexto profissional, não apenas seguir um protocolo memorizado.</p>
+    </div>
+  </div>
+
+  <!-- CHAVE 2 -->
+  <div class="key-card" data-key="02">
+    <div class="key-header">
+      <div class="key-icon" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">🔀</div>
+      <div>
+        <div class="key-name">Chave 2 — Separe Alimentos Crus e Cozidos</div>
+        <div class="key-sub">Prevenção da contaminação cruzada</div>
+      </div>
+      <span class="badge badge-blue" style="margin-left:auto">Crítica</span>
+    </div>
+    <div class="key-body">
+      <p><strong>Princípio OMS:</strong> Separe carnes cruas de outros alimentos. Use equipamentos e utensílios diferentes (facas, tábuas) para manipular alimentos crus. Guarde os alimentos em recipientes para evitar o contato entre crus e preparados.</p>
+
+      <h4>Conexão com a RDC 216/2004</h4>
+      <ul>
+        <li><strong>Preparação:</strong> durante a preparação, devem ser adotadas medidas a fim de minimizar o risco de contaminação cruzada, evitando o contato direto ou indireto entre alimentos crus, semi-preparados e prontos para o consumo (Art. 4.8.5)</li>
+        <li><strong>Armazenamento:</strong> alimentos preparados devem ser armazenados em condições que impeçam a contaminação e a proliferação microbiana (Art. 4.8.13)</li>
+      </ul>
+
+      <h4>Adaptação para a cozinha doméstica</h4>
+      <ul>
+        <li>Uso de tábuas diferentes (ou lavagem rigorosa entre usos) para carnes cruas e alimentos prontos</li>
+        <li>Organização da geladeira: alimentos prontos nas prateleiras superiores; carnes cruas nas inferiores (para evitar gotejamento)</li>
+        <li>Uso de recipientes fechados para armazenar alimentos na geladeira</li>
+        <li>Não reutilizar embalagens que tiveram contato com alimentos crus para guardar alimentos prontos</li>
+        <li>Atenção ao fluxo de preparo: preparar saladas antes de manipular carnes cruas, ou higienizar completamente a área entre as etapas</li>
+      </ul>
+
+      <h4>O que o estudante deve compreender</h4>
+      <p>A contaminação cruzada é uma das principais causas de Doenças Transmitidas por Alimentos (DTA). O conceito não é apenas "separar" — é entender os vetores de contaminação (mãos, utensílios, superfícies, gotejamento) e as decisões que interrompem essa cadeia.</p>
+    </div>
+  </div>
+
+  <!-- CHAVE 3 -->
+  <div class="key-card" data-key="03">
+    <div class="key-header">
+      <div class="key-icon" style="background:linear-gradient(135deg,#f97316,#ea580c)">🔥</div>
+      <div>
+        <div class="key-name">Chave 3 — Cozinhe Completamente</div>
+        <div class="key-sub">Cocção adequada e reaquecimento seguro</div>
+      </div>
+      <span class="badge badge-yellow" style="margin-left:auto">Essencial</span>
+    </div>
+    <div class="key-body">
+      <p><strong>Princípio OMS:</strong> Cozinhe completamente os alimentos, especialmente carnes, ovos e pescados. Ferva alimentos como sopas e ensopados para assegurar que atinjam 70°C. No caso de carnes, verifique que os sucos sejam claros e não rosados. Reaqueça completamente os alimentos cozidos.</p>
+
+      <h4>Conexão com a RDC 216/2004</h4>
+      <ul>
+        <li><strong>Cocção:</strong> o tratamento térmico deve garantir que todas as partes do alimento atinjam a temperatura de, no mínimo, 70°C (Art. 4.8.6)</li>
+        <li><strong>Reaquecimento:</strong> alimentos que foram submetidos a cocção e que tenham sido adequadamente armazenados poderão ser reaquecidos até a condição de tempo e temperatura adequada (Art. 4.8.12)</li>
+        <li><strong>Temperaturas inferiores a 70°C:</strong> podem ser utilizadas no tratamento térmico desde que as combinações de tempo e temperatura sejam suficientes para assegurar a qualidade higiênico-sanitária (Art. 4.8.7)</li>
+      </ul>
+
+      <h4>Adaptação para a cozinha doméstica</h4>
+      <ul>
+        <li>Verificação visual e sensorial da cocção: sucos claros em carnes, ovos com gema e clara firmes, interior de preparações quentes sem partes frias</li>
+        <li>Quando disponível, uso de termômetro culinário (inserir no centro do alimento; objetivo: ≥ 70°C)</li>
+        <li>Reaquecimento de sobras até fervura ou até que estejam uniformemente quentes</li>
+        <li>Não cozinhar parcialmente alimentos para terminar depois — essa prática cria condições favoráveis à multiplicação bacteriana</li>
+      </ul>
+
+      <h4>O que o estudante deve compreender</h4>
+      <p>A cocção é o processo que elimina ou reduz a carga microbiana a níveis seguros. A temperatura de 70°C no centro geométrico do alimento é a referência da RDC 216. O estudante deve compreender que a segurança não está no tempo de forno ou no aspecto visual externo, mas na temperatura atingida em todas as partes do alimento.</p>
+    </div>
+  </div>
+
+  <!-- CHAVE 4 -->
+  <div class="key-card" data-key="04">
+    <div class="key-header">
+      <div class="key-icon" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">🌡️</div>
+      <div>
+        <div class="key-name">Chave 4 — Mantenha os Alimentos em Temperaturas Seguras</div>
+        <div class="key-sub">Zona de perigo, refrigeração e conservação</div>
+      </div>
+      <span class="badge badge-purple" style="margin-left:auto">Crítica</span>
+    </div>
+    <div class="key-body">
+      <p><strong>Princípio OMS:</strong> Não deixe alimentos cozidos à temperatura ambiente por mais de 2 horas. Refrigere o mais rápido possível todos os alimentos cozidos e perecíveis (preferencialmente abaixo de 5°C). Mantenha a comida bem quente (acima de 60°C) antes de servir. Não guarde alimentos por muito tempo na geladeira. Não descongele alimentos à temperatura ambiente.</p>
+
+      <h4>Conexão com a RDC 216/2004</h4>
+      <ul>
+        <li><strong>Zona de perigo:</strong> entre 5°C e 60°C — faixa em que microrganismos se multiplicam rapidamente (referência implícita nos Art. 4.8.8 a 4.8.11)</li>
+        <li><strong>Alimentos quentes:</strong> após cocção, manter a temperaturas superiores a 60°C por no máximo 6 horas (Art. 4.8.8)</li>
+        <li><strong>Alimentos frios:</strong> preparações com consumo previsto para temperatura refrigerada devem ser mantidas em condições de tempo e temperatura adequadas (Art. 4.8.10)</li>
+        <li><strong>Descongelamento:</strong> deve ser efetuado em condições de refrigeração à temperatura inferior a 5°C, ou em forno micro-ondas quando o alimento for submetido imediatamente à cocção (Art. 4.8.4)</li>
+      </ul>
+
+      <h4>Adaptação para a cozinha doméstica</h4>
+      <ul>
+        <li>Regra das 2 horas: não deixar alimentos cozidos fora da geladeira por mais de 2 horas (1 hora em dias quentes, acima de 32°C)</li>
+        <li>Descongelamento seguro: na geladeira (planejando com antecedência), no micro-ondas (seguido de cocção imediata) ou sob água corrente fria — nunca à temperatura ambiente sobre a pia</li>
+        <li>Organização da geladeira: verificar se a temperatura está entre 1°C e 5°C (a maioria das geladeiras domésticas tem controle de intensidade, mas não mostrador digital)</li>
+        <li>Porcionamento de sobras: dividir em porções menores para resfriamento mais rápido antes de refrigerar</li>
+      </ul>
+
+      <h4>O que o estudante deve compreender</h4>
+      <p>A "zona de perigo" (5°C a 60°C) é o conceito central desta chave. Os microrganismos patogênicos se multiplicam mais rapidamente nessa faixa. O controle de temperaturas não é burocracia — é a principal ferramenta de conservação de alimentos. O estudante deve saber explicar por que deixar alimento "esfriando na panela" é um risco.</p>
+    </div>
+  </div>
+
+  <!-- CHAVE 5 -->
+  <div class="key-card" data-key="05">
+    <div class="key-header">
+      <div class="key-icon" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">💧</div>
+      <div>
+        <div class="key-name">Chave 5 — Use Água e Matérias-Primas Seguras</div>
+        <div class="key-sub">Qualidade da água, seleção e armazenamento de ingredientes</div>
+      </div>
+      <span class="badge badge-cyan" style="margin-left:auto">Preventiva</span>
+    </div>
+    <div class="key-body">
+      <p><strong>Princípio OMS:</strong> Use água tratada. Selecione alimentos frescos e sadios. Escolha alimentos processados com segurança (pasteurizados). Lave frutas e hortaliças, especialmente se forem consumidas cruas. Não use alimentos com prazo de validade vencido.</p>
+
+      <h4>Conexão com a RDC 216/2004</h4>
+      <ul>
+        <li><strong>Água:</strong> deve ser utilizada somente água potável para manipulação de alimentos. Quando utilizada solução alternativa de abastecimento, a potabilidade deve ser atestada semestralmente (Art. 4.4)</li>
+        <li><strong>Matérias-primas:</strong> devem ser inspecionadas na recepção e armazenadas em condições adequadas; observar data de validade, integridade das embalagens, características sensoriais (Art. 4.7)</li>
+      </ul>
+
+      <h4>Adaptação para a cozinha doméstica</h4>
+      <ul>
+        <li>Verificação da procedência da água: água tratada pela concessionária ou filtrada/fervida quando necessário</li>
+        <li>Leitura de rótulos: data de validade, lote, condições de conservação indicadas pelo fabricante, lista de ingredientes</li>
+        <li>Avaliação sensorial na compra e antes do uso: cor, odor, textura e integridade de embalagens</li>
+        <li>Armazenamento doméstico: despensa seca e ventilada para secos; geladeira organizada por categorias; PEPS (Primeiro que Entra, Primeiro que Sai) — usar primeiro os alimentos comprados antes</li>
+        <li>Atenção a ovos: não lavar antes de guardar (a casca é porosa e a lavagem pode facilitar a entrada de microrganismos); lavar apenas antes do uso</li>
+      </ul>
+
+      <h4>O que o estudante deve compreender</h4>
+      <p>A segurança dos alimentos começa antes do preparo — na seleção, na compra e no armazenamento. O conceito de PEPS (ou FIFO — First In, First Out) é uma prática profissional que tem aplicação direta na organização doméstica. O estudante deve ser capaz de avaliar criticamente a qualidade de matérias-primas e as condições de armazenamento.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ABA 4 — SEQUÊNCIA DIDÁTICA                                -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="sequencia">
+
+  <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Abordagem Pedagógica — Três Momentos Pedagógicos</div>
+
+  <div class="card" style="margin-bottom:1.5rem">
+    <p>A sequência didática deste manual é organizada segundo os <strong>Três Momentos Pedagógicos</strong> (Delizoicov, Angotti & Pernambuco, 2009), uma abordagem que permite partir de situações problematizadoras, introduzir e sistematizar os conhecimentos necessários para sua compreensão e, posteriormente, mobilizá-los na interpretação e na ação sobre outras situações.</p>
+    <br>
+    <p>Cada módulo corresponde a uma das <strong>5 Chaves da OMS</strong> e percorre os três momentos de forma articulada.</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:2rem">
+    <div class="momento">
+      <div class="momento-header">
+        <div class="momento-num" style="background:linear-gradient(135deg,#f59e0b,#d97706)">1</div>
+        <div>
+          <div class="momento-title">Problematização Inicial</div>
+          <div class="momento-desc">Situações do cotidiano que geram perguntas</div>
+        </div>
+      </div>
+      <div class="momento-body">
+        <p>Apresentar ao estudante <strong>situações-problema</strong> reconhecíveis do cotidiano doméstico que provoquem reflexão sobre práticas alimentares. O objetivo não é dar respostas, mas levantar questões que revelem o que o estudante já sabe e o que precisa saber.</p>
+        <ul>
+          <li>Casos hipotéticos de DTA</li>
+          <li>Fotografias de cozinhas com problemas</li>
+          <li>Perguntas disparadoras sobre hábitos</li>
+          <li>Vídeos curtos de situações de risco</li>
+        </ul>
+      </div>
+    </div>
+    <div class="momento">
+      <div class="momento-header">
+        <div class="momento-num" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">2</div>
+        <div>
+          <div class="momento-title">Organização do Conhecimento</div>
+          <div class="momento-desc">Fundamentos técnico-científicos sistematizados</div>
+        </div>
+      </div>
+      <div class="momento-body">
+        <p>Apresentar os <strong>conhecimentos técnico-científicos</strong> necessários para compreender as situações problematizadas. Os conteúdos da RDC 216 e das 5 Chaves da OMS são introduzidos de forma contextualizada, não como lista de regras a memorizar.</p>
+        <ul>
+          <li>Conceitos de microbiologia aplicada</li>
+          <li>Princípios da RDC 216/2004</li>
+          <li>Fundamentos das 5 Chaves da OMS</li>
+          <li>Procedimentos técnicos de referência</li>
+        </ul>
+      </div>
+    </div>
+    <div class="momento">
+      <div class="momento-header">
+        <div class="momento-num" style="background:linear-gradient(135deg,#10b981,#059669)">3</div>
+        <div>
+          <div class="momento-title">Aplicação do Conhecimento</div>
+          <div class="momento-desc">Mobilização em novas situações</div>
+        </div>
+      </div>
+      <div class="momento-body">
+        <p>O estudante <strong>mobiliza os conhecimentos</strong> adquiridos para analisar novas situações, tomar decisões fundamentadas e, quando possível e seguro, realizar atividades práticas em seu ambiente doméstico.</p>
+        <ul>
+          <li>Análise de novos casos</li>
+          <li>Atividades práticas de baixo risco</li>
+          <li>Elaboração de POPs simplificados</li>
+          <li>Registros e reflexões escritas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="dot" style="background:var(--blue)"></span> Módulos da Sequência Didática</div>
+
+  <!-- MÓDULO 1 -->
+  <div class="step-card" style="border-left-color:var(--accent)">
+    <div class="step-number" style="background:var(--accent)">1</div>
+    <div class="step-title">Módulo 1 — Higienização: por que e quando limpar</div>
+    <div class="step-body">
+      <p><span class="badge badge-green">Chave OMS 1</span> <span class="badge badge-blue" style="margin-left:4px">Carga: 8h EaD</span></p>
+      <br>
+      <p><strong>Momento 1 — Problematização:</strong></p>
+      <ul>
+        <li>Situação-problema: "Uma família preparou salada de frutas para uma festa. Horas depois, vários convidados apresentaram sintomas gastrointestinais. As frutas foram apenas descascadas, sem lavagem prévia. O que pode ter acontecido?"</li>
+        <li>Pergunta disparadora: "Em sua cozinha, quantas vezes ao dia você lava as mãos durante o preparo das refeições? Em quais momentos?"</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 2 — Organização do Conhecimento:</strong></p>
+      <ul>
+        <li>Conceito de higienização (limpeza + desinfecção) conforme RDC 216</li>
+        <li>Microrganismos: o que são, onde estão, como se transferem</li>
+        <li>Técnica de lavagem de mãos: os 11 passos recomendados pela Anvisa</li>
+        <li>Higienização de hortifrutícolas: lavagem + solução clorada + enxágue</li>
+        <li>Diferença entre limpar, lavar e desinfetar</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 3 — Aplicação:</strong></p>
+      <ul>
+        <li>Atividade prática: o estudante fotografa ou descreve sua rotina de lavagem de mãos durante o preparo de uma refeição, identifica momentos que faltaram e propõe melhorias</li>
+        <li>Elaboração de um POP simplificado de higienização de hortifrutícolas para sua cozinha</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MÓDULO 2 -->
+  <div class="step-card step-blue">
+    <div class="step-number" style="background:var(--blue)">2</div>
+    <div class="step-title">Módulo 2 — Contaminação cruzada: caminhos invisíveis</div>
+    <div class="step-body">
+      <p><span class="badge badge-blue">Chave OMS 2</span> <span class="badge badge-blue" style="margin-left:4px">Carga: 8h EaD</span></p>
+      <br>
+      <p><strong>Momento 1 — Problematização:</strong></p>
+      <ul>
+        <li>Situação-problema: "Um cozinheiro cortou frango cru na tábua, enxaguou rapidamente com água e, em seguida, usou a mesma tábua para cortar tomates que seriam servidos em salada. No dia seguinte, as pessoas que comeram a salada adoeceram. Qual foi a provável causa?"</li>
+        <li>Desafio visual: imagem de uma geladeira doméstica onde carnes cruas gotejam sobre salada pronta na prateleira inferior — pedir ao estudante que identifique os riscos</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 2 — Organização do Conhecimento:</strong></p>
+      <ul>
+        <li>Conceito de contaminação cruzada: direta (contato entre alimentos) e indireta (via superfícies, utensílios, mãos)</li>
+        <li>Principais microrganismos envolvidos: Salmonella, E. coli, Campylobacter</li>
+        <li>Organização de fluxo: a lógica "marcha para frente" da RDC 216 adaptada ao espaço doméstico</li>
+        <li>Regras de armazenamento refrigerado: posicionamento por risco de contaminação</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 3 — Aplicação:</strong></p>
+      <ul>
+        <li>Atividade prática: o estudante elabora um croqui (desenho esquemático) de como os alimentos estão organizados em sua geladeira, analisa se há riscos de contaminação cruzada e propõe uma reorganização fundamentada</li>
+        <li>Estudo de caso: analisar um relato de surto de DTA e identificar onde a cadeia de contaminação cruzada poderia ter sido interrompida</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MÓDULO 3 -->
+  <div class="step-card step-yellow">
+    <div class="step-number" style="background:var(--yellow)">3</div>
+    <div class="step-title">Módulo 3 — Cocção e reaquecimento: o papel da temperatura</div>
+    <div class="step-body">
+      <p><span class="badge badge-yellow">Chave OMS 3</span> <span class="badge badge-blue" style="margin-left:4px">Carga: 6h EaD</span></p>
+      <br>
+      <p><strong>Momento 1 — Problematização:</strong></p>
+      <ul>
+        <li>Situação-problema: "Uma mãe cozinhou um frango inteiro no forno. Ao servir, percebeu que a parte externa estava dourada, mas ao cortar próximo ao osso, a carne ainda estava rosada e com sucos avermelhados. Ela serviu assim mesmo, dizendo que 'o forno estava bem quente'. O que pode acontecer?"</li>
+        <li>Pergunta disparadora: "Quando você reaquece sobras da geladeira, até que ponto esquenta? Como sabe que está 'quente o suficiente'?"</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 2 — Organização do Conhecimento:</strong></p>
+      <ul>
+        <li>Por que 70°C? A relação entre temperatura e destruição de patógenos</li>
+        <li>Centro geométrico: por que a temperatura no interior do alimento é diferente da superfície</li>
+        <li>Indicadores sensoriais de cocção adequada (na ausência de termômetro): cor dos sucos, firmeza, textura</li>
+        <li>Reaquecimento: mesma lógica — atingir 70°C ou fervura uniforme</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 3 — Aplicação:</strong></p>
+      <ul>
+        <li>Atividade prática: o estudante escolhe uma preparação de sua rotina (ex: arroz, feijão, carne) e descreve os critérios que utiliza para decidir que o alimento "está pronto", confrontando com os fundamentos técnicos estudados</li>
+        <li>Reflexão escrita: "O que mudou na minha compreensão sobre cocção após este módulo?"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MÓDULO 4 -->
+  <div class="step-card step-purple">
+    <div class="step-number" style="background:var(--purple)">4</div>
+    <div class="step-title">Módulo 4 — Zona de perigo: o tempo como fator de risco</div>
+    <div class="step-body">
+      <p><span class="badge badge-purple">Chave OMS 4</span> <span class="badge badge-blue" style="margin-left:4px">Carga: 8h EaD</span></p>
+      <br>
+      <p><strong>Momento 1 — Problematização:</strong></p>
+      <ul>
+        <li>Situação-problema: "Após o almoço de domingo, a família deixou as sobras na panela sobre o fogão desligado por 5 horas até a janta. 'Sempre fizemos assim e nunca aconteceu nada.' Essa prática é segura? Por quê?"</li>
+        <li>Pergunta disparadora: "Quanto tempo, em média, o alimento cozido fica fora da geladeira na sua casa entre o preparo e o consumo?"</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 2 — Organização do Conhecimento:</strong></p>
+      <ul>
+        <li>Zona de perigo: 5°C a 60°C — faixa de multiplicação exponencial de microrganismos</li>
+        <li>Regra das 2 horas (1 hora acima de 32°C): limite de permanência à temperatura ambiente</li>
+        <li>Descongelamento seguro: três métodos e seus fundamentos</li>
+        <li>Resfriamento rápido: porcionamento em recipientes menores, banho de gelo</li>
+        <li>Cadeia do frio: o que acontece quando ela é interrompida</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 3 — Aplicação:</strong></p>
+      <ul>
+        <li>Atividade prática: o estudante mapeia o fluxo de tempo-temperatura de uma refeição completa em sua casa (do preparo ao consumo e ao armazenamento de sobras), identifica momentos em que o alimento permaneceu na zona de perigo e propõe ajustes</li>
+        <li>Elaboração de POP simplificado de conservação de sobras para sua rotina doméstica</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MÓDULO 5 -->
+  <div class="step-card" style="border-left-color:var(--cyan)">
+    <div class="step-number" style="background:var(--cyan)">5</div>
+    <div class="step-title">Módulo 5 — Matérias-primas e água: a segurança começa na escolha</div>
+    <div class="step-body">
+      <p><span class="badge badge-cyan">Chave OMS 5</span> <span class="badge badge-blue" style="margin-left:4px">Carga: 6h EaD</span></p>
+      <br>
+      <p><strong>Momento 1 — Problematização:</strong></p>
+      <ul>
+        <li>Situação-problema: "Uma estudante comprou iogurte no mercado e só ao chegar em casa percebeu que a embalagem estava estufada. Decidiu experimentar mesmo assim: 'o gosto parecia normal.' Dois dias depois, apresentou diarreia e febre. O que a embalagem estufada indicava?"</li>
+        <li>Desafio: apresentar rótulos de produtos alimentícios e pedir que o estudante identifique informações relevantes para a segurança (validade, conservação, lote)</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 2 — Organização do Conhecimento:</strong></p>
+      <ul>
+        <li>Critérios para seleção de matérias-primas: aparência, odor, textura, integridade da embalagem, data de validade</li>
+        <li>Leitura de rótulos: o que é obrigatório e o que informa sobre segurança</li>
+        <li>PEPS (Primeiro que Entra, Primeiro que Sai): princípio de rotação de estoque aplicado à despensa e geladeira doméstica</li>
+        <li>Qualidade da água: fontes, tratamento doméstico, armazenamento</li>
+        <li>Cuidados com ovos: por que não lavar antes de guardar</li>
+      </ul>
+      <p style="margin-top:.6rem"><strong>Momento 3 — Aplicação:</strong></p>
+      <ul>
+        <li>Atividade prática: o estudante realiza um "inventário" de sua despensa ou geladeira, verificando datas de validade, condições de armazenamento e aplicação do princípio PEPS — elabora relatório com propostas de reorganização</li>
+        <li>Análise de rótulos: selecionar 3 produtos da sua cozinha e interpretar as informações relevantes para segurança alimentar</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MÓDULO INTEGRADOR -->
+  <div class="step-card" style="border-left-color:var(--accent);border-width:4px;background:rgba(16,185,129,.03)">
+    <div class="step-number" style="background:var(--accent);width:32px;height:32px;font-size:.85rem">★</div>
+    <div class="step-title">Módulo Integrador — Do doméstico ao profissional: síntese e reflexão</div>
+    <div class="step-body">
+      <p><span class="badge badge-green">Todas as Chaves</span> <span class="badge badge-blue" style="margin-left:4px">Carga: 4h EaD</span></p>
+      <br>
+      <p>Este módulo final articula os cinco módulos anteriores, promovendo uma visão integrada das boas práticas e uma reflexão sobre a passagem do contexto doméstico ao contexto profissional.</p>
+      <br>
+      <p><strong>Atividades integradoras:</strong></p>
+      <ul>
+        <li><strong>Mapa conceitual:</strong> o estudante constrói um mapa relacionando as 5 Chaves da OMS, os conceitos da RDC 216 e as práticas que adotou ou revisou em sua cozinha</li>
+        <li><strong>POP integrado:</strong> elaboração de um Procedimento Operacional Padronizado completo para o preparo seguro de uma refeição em sua cozinha, aplicando conhecimentos dos 5 módulos</li>
+        <li><strong>Reflexão final:</strong> texto argumentativo sobre "O que a cozinha doméstica ensinou sobre a prática profissional" — articulando os princípios da EPT (trabalho como princípio educativo, relação teoria-prática) com a experiência vivenciada</li>
+        <li><strong>Autoavaliação:</strong> o estudante preenche a rubrica de autoavaliação, identificando pontos de avanço e aspectos a aprofundar</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ABA 5 — ATIVIDADES                                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="atividades">
+
+  <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Banco de Atividades Práticas</div>
+
+  <div class="alert info" style="margin-bottom:1.5rem">
+    <div>
+      <div class="alert-title">Orientações gerais para todas as atividades</div>
+      <div class="alert-desc">
+        Todas as atividades são de <strong>baixo risco</strong> e foram planejadas para serem realizáveis com utensílios e materiais comuns do ambiente doméstico. Nenhuma atividade exige equipamentos profissionais, produtos químicos além do hipoclorito de sódio (água sanitária de uso doméstico) ou procedimentos que possam gerar risco à saúde do estudante ou de seus familiares. Para cada atividade, há uma <strong>alternativa</strong> para estudantes que não disponham das condições necessárias.
+      </div>
+    </div>
+  </div>
+
+  <!-- ATIVIDADE 1 -->
+  <div class="modulo-card" id="atv1">
+    <div class="modulo-header" onclick="toggleModulo('atv1')">
+      <h3><span class="badge badge-green" style="margin-right:6px">Módulo 1</span> Mapeamento da rotina de higienização</h3>
+      <span class="modulo-toggle">▼</span>
+    </div>
+    <div class="modulo-body">
+      <p><strong>Objetivo:</strong> Observar e registrar a rotina de higienização durante o preparo de uma refeição, confrontando com os parâmetros técnicos estudados.</p>
+      <br>
+      <p><strong>Materiais necessários:</strong> caderno ou formulário digital, relógio/celular</p>
+      <br>
+      <p><strong>Procedimento:</strong></p>
+      <ol>
+        <li>Escolha uma refeição que você preparará normalmente em sua rotina</li>
+        <li>Durante todo o preparo, registre cada momento em que lavou as mãos (ou deveria ter lavado), anotando: o que estava fazendo antes, o que faria depois, se lavou ou não, e como lavou (apenas água, com sabão, duração aproximada)</li>
+        <li>Registre também a limpeza de superfícies e utensílios: quando foi feita, com quê, antes ou depois de qual etapa</li>
+        <li>Ao finalizar, compare seus registros com a técnica de lavagem de mãos recomendada e com os momentos de higienização indicados pela RDC 216</li>
+        <li>Elabore um breve relatório (1 página) identificando: momentos em que a prática foi adequada, momentos em que faltou higienização, e o que poderia ser ajustado</li>
+      </ol>
+      <br>
+      <div class="alert success">
+        <div>
+          <div class="alert-title">Alternativa</div>
+          <div class="alert-desc">Caso não possa realizar a atividade durante o preparo real, observe um vídeo de preparo de refeição (disponibilizado pelo tutor ou encontrado em canais confiáveis) e faça a mesma análise, identificando momentos adequados e inadequados de higienização.</div>
+        </div>
+      </div>
+      <p><strong>Critérios de avaliação:</strong> completude do registro, fundamentação técnica na análise, capacidade de identificar lacunas e propor melhorias.</p>
+    </div>
+  </div>
+
+  <!-- ATIVIDADE 2 -->
+  <div class="modulo-card" id="atv2">
+    <div class="modulo-header" onclick="toggleModulo('atv2')">
+      <h3><span class="badge badge-blue" style="margin-right:6px">Módulo 2</span> Diagnóstico de contaminação cruzada na geladeira</h3>
+      <span class="modulo-toggle">▼</span>
+    </div>
+    <div class="modulo-body">
+      <p><strong>Objetivo:</strong> Analisar a organização da geladeira doméstica sob a perspectiva da prevenção de contaminação cruzada e propor reorganização fundamentada.</p>
+      <br>
+      <p><strong>Materiais necessários:</strong> papel, caneta/lápis ou ferramenta de desenho digital</p>
+      <br>
+      <p><strong>Procedimento:</strong></p>
+      <ol>
+        <li>Desenhe um croqui (esquema) da sua geladeira, indicando em cada prateleira e gaveta o que está armazenado (tipo de alimento, se está em recipiente aberto ou fechado, se é cru ou cozido)</li>
+        <li>Identifique, com base nos conceitos estudados, situações de risco de contaminação cruzada: carnes cruas acima de alimentos prontos, recipientes abertos, contato entre diferentes categorias</li>
+        <li>Elabore um novo croqui com a reorganização proposta, justificando cada mudança com referência aos princípios da RDC 216 e da Chave 2 da OMS</li>
+        <li>Se possível, implemente a reorganização e fotografe o antes/depois</li>
+      </ol>
+      <br>
+      <div class="alert success">
+        <div>
+          <div class="alert-title">Alternativa</div>
+          <div class="alert-desc">Caso não tenha geladeira ou prefira não expor seu espaço doméstico, trabalhe com o caso didático fornecido pelo tutor (imagem esquemática de uma geladeira com problemas de organização) e elabore o diagnóstico e a proposta de reorganização a partir dele.</div>
+        </div>
+      </div>
+      <p><strong>Critérios de avaliação:</strong> precisão do diagnóstico, coerência da proposta com os fundamentos técnicos, clareza da justificativa.</p>
+    </div>
+  </div>
+
+  <!-- ATIVIDADE 3 -->
+  <div class="modulo-card" id="atv3">
+    <div class="modulo-header" onclick="toggleModulo('atv3')">
+      <h3><span class="badge badge-yellow" style="margin-right:6px">Módulo 3</span> Análise de critérios de cocção</h3>
+      <span class="modulo-toggle">▼</span>
+    </div>
+    <div class="modulo-body">
+      <p><strong>Objetivo:</strong> Confrontar os critérios que o estudante utiliza para avaliar se um alimento está "pronto" com os parâmetros técnicos de cocção segura.</p>
+      <br>
+      <p><strong>Materiais necessários:</strong> formulário de registro, alimentos de sua refeição habitual</p>
+      <br>
+      <p><strong>Procedimento:</strong></p>
+      <ol>
+        <li>Escolha três preparações que você costuma cozinhar (ex: arroz, carne, feijão, ovo)</li>
+        <li>Para cada preparação, descreva: como você decide que está pronta? Quais indicadores utiliza? (cor, textura, tempo, som, bolhas, firmeza)</li>
+        <li>Compare seus critérios com os parâmetros técnicos estudados: temperatura interna de 70°C, indicadores sensoriais recomendados pela literatura</li>
+        <li>Identifique: quais dos seus critérios são confiáveis? Quais poderiam falhar? Em que situações?</li>
+        <li>Elabore uma tabela comparativa: "Meus critérios" × "Parâmetros técnicos" × "Avaliação de confiabilidade"</li>
+      </ol>
+      <br>
+      <div class="alert success">
+        <div>
+          <div class="alert-title">Alternativa</div>
+          <div class="alert-desc">Entrevistar um familiar ou pessoa próxima sobre seus critérios de cocção e fazer a mesma análise comparativa a partir da entrevista.</div>
+        </div>
+      </div>
+      <p><strong>Critérios de avaliação:</strong> profundidade da reflexão, articulação entre conhecimento empírico e técnico-científico, capacidade de avaliar criticamente as próprias práticas.</p>
+    </div>
+  </div>
+
+  <!-- ATIVIDADE 4 -->
+  <div class="modulo-card" id="atv4">
+    <div class="modulo-header" onclick="toggleModulo('atv4')">
+      <h3><span class="badge badge-purple" style="margin-right:6px">Módulo 4</span> Mapeamento tempo-temperatura de uma refeição</h3>
+      <span class="modulo-toggle">▼</span>
+    </div>
+    <div class="modulo-body">
+      <p><strong>Objetivo:</strong> Rastrear o percurso tempo-temperatura de uma refeição completa, da cocção ao armazenamento de sobras, identificando momentos de permanência na zona de perigo.</p>
+      <br>
+      <p><strong>Materiais necessários:</strong> relógio/celular, formulário de registro</p>
+      <br>
+      <p><strong>Procedimento:</strong></p>
+      <ol>
+        <li>Escolha um dia em que preparará uma refeição com sobras previstas (almoço de domingo, por exemplo)</li>
+        <li>Registre os horários de cada etapa: fim da cocção, início do serviço, fim do serviço, momento em que as sobras foram guardadas na geladeira</li>
+        <li>Calcule: quanto tempo os alimentos ficaram entre o fim da cocção e a refrigeração?</li>
+        <li>Identifique: houve permanência na zona de perigo (5°C a 60°C) por mais de 2 horas?</li>
+        <li>Proponha um fluxo otimizado: como poderia reduzir o tempo na zona de perigo sem alterar radicalmente a dinâmica familiar?</li>
+      </ol>
+      <br>
+      <div class="alert success">
+        <div>
+          <div class="alert-title">Alternativa</div>
+          <div class="alert-desc">Trabalhar com um cenário descritivo fornecido pelo tutor (linha do tempo de uma refeição familiar com horários e etapas) e realizar a mesma análise de permanência na zona de perigo.</div>
+        </div>
+      </div>
+      <p><strong>Critérios de avaliação:</strong> precisão dos registros, correta identificação da zona de perigo, viabilidade da proposta de otimização.</p>
+    </div>
+  </div>
+
+  <!-- ATIVIDADE 5 -->
+  <div class="modulo-card" id="atv5">
+    <div class="modulo-header" onclick="toggleModulo('atv5')">
+      <h3><span class="badge badge-cyan" style="margin-right:6px">Módulo 5</span> Auditoria de despensa e rótulos</h3>
+      <span class="modulo-toggle">▼</span>
+    </div>
+    <div class="modulo-body">
+      <p><strong>Objetivo:</strong> Exercitar a leitura crítica de rótulos e a avaliação de condições de armazenamento de matérias-primas no ambiente doméstico.</p>
+      <br>
+      <p><strong>Materiais necessários:</strong> acesso à despensa e/ou geladeira, formulário de registro</p>
+      <br>
+      <p><strong>Procedimento:</strong></p>
+      <ol>
+        <li>Selecione 5 produtos da sua despensa e 5 da sua geladeira</li>
+        <li>Para cada produto, registre: nome, data de validade, condição de armazenamento recomendada pelo fabricante (ler rótulo), condição real de armazenamento na sua cozinha</li>
+        <li>Verifique: algum produto está vencido? Algum está armazenado em condições diferentes das recomendadas? A organização segue o princípio PEPS?</li>
+        <li>Elabore um relatório com: diagnóstico (o que encontrou), análise (o que está adequado e o que não está, e por quê) e proposta (o que mudaria)</li>
+      </ol>
+      <br>
+      <div class="alert success">
+        <div>
+          <div class="alert-title">Alternativa</div>
+          <div class="alert-desc">Trabalhar com imagens de rótulos fornecidas pelo tutor (fotografias de rótulos reais de diferentes produtos), interpretar as informações e elaborar uma ficha técnica simplificada para cada um.</div>
+        </div>
+      </div>
+      <p><strong>Critérios de avaliação:</strong> completude do levantamento, correta interpretação dos rótulos, fundamentação das propostas de melhoria.</p>
+    </div>
+  </div>
+
+  <!-- ATIVIDADE INTEGRADORA -->
+  <div class="modulo-card" id="atv-int">
+    <div class="modulo-header" onclick="toggleModulo('atv-int')" style="background:rgba(16,185,129,.04)">
+      <h3><span class="badge badge-green" style="margin-right:6px">Integrador</span> Elaboração de POP — Refeição Segura</h3>
+      <span class="modulo-toggle">▼</span>
+    </div>
+    <div class="modulo-body">
+      <p><strong>Objetivo:</strong> Elaborar um Procedimento Operacional Padronizado completo para o preparo seguro de uma refeição, integrando conhecimentos de todos os módulos.</p>
+      <br>
+      <p><strong>Materiais necessários:</strong> template de POP (fornecido abaixo), computador ou formulário impresso</p>
+      <br>
+      <p><strong>Estrutura do POP a ser elaborado:</strong></p>
+      <div class="table-wrapper" style="margin:.8rem 0">
+        <table class="data-table">
+          <thead><tr><th>Seção do POP</th><th>Conteúdo esperado</th><th>Chave OMS</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Identificação</strong></td><td>Nome do procedimento, refeição-alvo, responsável, data</td><td>—</td></tr>
+            <tr><td><strong>2. Objetivo</strong></td><td>Garantir o preparo higiênico e seguro da refeição X</td><td>Todas</td></tr>
+            <tr><td><strong>3. Higienização prévia</strong></td><td>Lavagem de mãos, limpeza de bancada, higienização de hortifrutícolas</td><td>Chave 1</td></tr>
+            <tr><td><strong>4. Seleção e conferência</strong></td><td>Verificação de matérias-primas: validade, integridade, condições sensoriais</td><td>Chave 5</td></tr>
+            <tr><td><strong>5. Organização do preparo</strong></td><td>Sequência de etapas que minimize contaminação cruzada (ex: salada antes de carnes cruas)</td><td>Chave 2</td></tr>
+            <tr><td><strong>6. Cocção</strong></td><td>Critérios para cada preparação: indicadores de temperatura adequada</td><td>Chave 3</td></tr>
+            <tr><td><strong>7. Serviço e conservação</strong></td><td>Tempo máximo à temperatura ambiente, porcionamento de sobras, refrigeração</td><td>Chave 4</td></tr>
+            <tr><td><strong>8. Limpeza final</strong></td><td>Higienização de utensílios, superfícies e equipamentos após o preparo</td><td>Chave 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <br>
+      <p><strong>Critérios de avaliação:</strong> integração dos 5 módulos, coerência técnica de cada etapa, viabilidade de execução no contexto doméstico, fundamentação nos princípios da RDC 216 e das 5 Chaves da OMS.</p>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="dot" style="background:var(--yellow)"></span> Recursos complementares sugeridos ao docente</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--blue)"></span> Tipos de recursos para EaD</div>
+      <ul>
+        <li><strong>Vídeos demonstrativos:</strong> técnica de lavagem de mãos, organização de geladeira, leitura de rótulos</li>
+        <li><strong>Infográficos:</strong> zona de perigo, fluxo de contaminação cruzada, etapas de higienização de hortifrutícolas</li>
+        <li><strong>Estudos de caso escritos:</strong> relatos de surtos de DTA com perguntas orientadoras</li>
+        <li><strong>Imagens para análise:</strong> fotografias de situações corretas e incorretas de manipulação</li>
+        <li><strong>Fóruns de discussão:</strong> espaço para compartilhar reflexões sobre as atividades práticas</li>
+        <li><strong>Quizzes formativos:</strong> questões de múltipla escolha com feedback explicativo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Orientações para o tutor/docente</div>
+      <ul>
+        <li>As atividades <strong>não exigem exposição do espaço doméstico</strong> do estudante — fotografias e detalhes pessoais são opcionais</li>
+        <li>Cada atividade tem uma <strong>alternativa</strong> para estudantes que não disponham de condições ou prefiram não utilizar sua cozinha</li>
+        <li>O foco avaliativo deve recair sobre a <strong>capacidade de análise e fundamentação</strong>, não sobre as condições da cozinha do estudante</li>
+        <li>O tutor deve acompanhar os fóruns e oferecer <strong>devolutivas formativas</strong>, não apenas notas</li>
+        <li><strong>Nunca avaliar ou classificar</strong> a cozinha do estudante — o objetivo é educacional, não inspetivo</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ABA 6 — AVALIAÇÃO                                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="tab-content" id="avaliacao">
+
+  <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Instrumentos de Avaliação Formativa</div>
+
+  <div class="card" style="margin-bottom:1.5rem">
+    <p>A avaliação neste manual é <strong>formativa e processual</strong>, coerente com os princípios da EPT e da EaD. Não se trata de medir a "qualidade" da cozinha do estudante, mas de avaliar a <strong>capacidade de articular conhecimentos técnico-científicos com situações concretas</strong>, de <strong>analisar criticamente</strong> práticas de manipulação e de <strong>propor soluções fundamentadas</strong>.</p>
+  </div>
+
+  <div class="section-title"><span class="dot" style="background:var(--blue)"></span> Rubrica de Avaliação — Atividades Práticas</div>
+
+  <div class="table-wrapper" style="margin-bottom:1.5rem">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:18%">Critério</th>
+          <th style="width:7%">Peso</th>
+          <th style="width:25%">Excelente (9-10)</th>
+          <th style="width:25%">Satisfatório (7-8)</th>
+          <th style="width:25%">Em desenvolvimento (5-6)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fundamentação técnica</strong></td>
+          <td style="text-align:center"><span class="badge badge-green">30%</span></td>
+          <td>Articula corretamente conceitos da RDC 216 e das 5 Chaves da OMS, demonstrando compreensão dos fundamentos e não apenas reprodução de regras</td>
+          <td>Utiliza os conceitos de forma correta, mas com pouca articulação entre diferentes fontes ou limitada à reprodução dos termos estudados</td>
+          <td>Menciona os conceitos de forma superficial ou imprecisa, sem demonstrar compreensão dos fundamentos que os sustentam</td>
+        </tr>
+        <tr>
+          <td><strong>Capacidade de análise</strong></td>
+          <td style="text-align:center"><span class="badge badge-blue">25%</span></td>
+          <td>Identifica com precisão situações de risco, analisa causas e consequências, estabelece relações entre diferentes aspectos da manipulação</td>
+          <td>Identifica as principais situações de risco, mas a análise de causas e consequências é parcial ou genérica</td>
+          <td>Identifica apenas situações óbvias de risco, sem análise mais aprofundada das causas ou consequências</td>
+        </tr>
+        <tr>
+          <td><strong>Propostas de melhoria</strong></td>
+          <td style="text-align:center"><span class="badge badge-yellow">20%</span></td>
+          <td>Propõe soluções viáveis, fundamentadas tecnicamente, adaptadas ao contexto doméstico e coerentes com os problemas identificados</td>
+          <td>Propõe soluções coerentes, mas com fundamentação parcial ou sem considerar a viabilidade no contexto doméstico</td>
+          <td>Propõe soluções genéricas, desconectadas dos problemas identificados ou tecnicamente imprecisas</td>
+        </tr>
+        <tr>
+          <td><strong>Reflexão e pensamento crítico</strong></td>
+          <td style="text-align:center"><span class="badge badge-purple">15%</span></td>
+          <td>Demonstra reflexão sobre a própria prática, questiona hábitos consolidados, articula a experiência doméstica com princípios da formação profissional</td>
+          <td>Apresenta reflexão sobre a prática, mas sem questionamento de hábitos ou articulação com a formação profissional</td>
+          <td>Reflexão ausente ou limitada a constatações descritivas sem análise crítica</td>
+        </tr>
+        <tr>
+          <td><strong>Organização e registro</strong></td>
+          <td style="text-align:center"><span class="badge badge-cyan">10%</span></td>
+          <td>Relatório claro, organizado, completo, com linguagem adequada e informações bem registradas</td>
+          <td>Relatório compreensível, mas com falhas de organização ou registros incompletos</td>
+          <td>Relatório desorganizado, com informações insuficientes para compreensão da atividade realizada</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title"><span class="dot" style="background:var(--yellow)"></span> Checklist de Autoavaliação do Estudante</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Conhecimentos — Eu sou capaz de...</div>
+      <ul class="checklist">
+        <li><div class="check-icon"></div><span>Explicar o que é contaminação cruzada e dar exemplos de como ela ocorre na cozinha</span></li>
+        <li><div class="check-icon"></div><span>Descrever a técnica correta de lavagem de mãos e os momentos em que deve ser realizada</span></li>
+        <li><div class="check-icon"></div><span>Definir a zona de perigo (5°C a 60°C) e explicar por que é relevante para a segurança alimentar</span></li>
+        <li><div class="check-icon"></div><span>Explicar por que a cocção deve atingir 70°C no centro do alimento</span></li>
+        <li><div class="check-icon"></div><span>Descrever os três métodos seguros de descongelamento e por que descongelar à temperatura ambiente é arriscado</span></li>
+        <li><div class="check-icon"></div><span>Interpretar rótulos de alimentos e identificar informações relevantes para a segurança</span></li>
+        <li><div class="check-icon"></div><span>Explicar o princípio PEPS e sua aplicação doméstica e profissional</span></li>
+        <li><div class="check-icon"></div><span>Diferenciar limpeza, lavagem e desinfecção</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:var(--blue)"></span> Habilidades — Eu sou capaz de...</div>
+      <ul class="checklist">
+        <li><div class="check-icon"></div><span>Observar minha cozinha com olhar técnico, identificando riscos que antes passavam despercebidos</span></li>
+        <li><div class="check-icon"></div><span>Reorganizar minha geladeira seguindo critérios de prevenção de contaminação cruzada</span></li>
+        <li><div class="check-icon"></div><span>Avaliar se um alimento foi cozido de forma segura usando indicadores sensoriais</span></li>
+        <li><div class="check-icon"></div><span>Planejar o fluxo de preparo de uma refeição minimizando riscos de contaminação</span></li>
+        <li><div class="check-icon"></div><span>Elaborar um POP simplificado para uma atividade de manipulação de alimentos</span></li>
+        <li><div class="check-icon"></div><span>Estimar o tempo que os alimentos permanecem na zona de perigo e propor ajustes</span></li>
+        <li><div class="check-icon"></div><span>Comunicar fundamentos técnicos de segurança alimentar de forma clara para pessoas leigas</span></li>
+        <li><div class="check-icon"></div><span>Articular o que aprendi no ambiente doméstico com os princípios da atuação profissional</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="dot" style="background:var(--accent)"></span> Composição da Nota Final</div>
+
+  <div class="kpi-row">
+    <div class="kpi kpi-green">
+      <div class="kpi-label">Atividades dos Módulos 1-5</div>
+      <div class="kpi-value">50%</div>
+      <div class="kpi-detail">Uma atividade prática por módulo, avaliada pela rubrica acima</div>
+    </div>
+    <div class="kpi kpi-blue">
+      <div class="kpi-label">POP Integrador</div>
+      <div class="kpi-value">25%</div>
+      <div class="kpi-detail">Procedimento Operacional Padronizado completo — módulo integrador</div>
+    </div>
+    <div class="kpi kpi-purple">
+      <div class="kpi-label">Reflexão Final</div>
+      <div class="kpi-value">15%</div>
+      <div class="kpi-detail">Texto argumentativo articulando experiência doméstica e formação profissional</div>
+    </div>
+    <div class="kpi kpi-cyan">
+      <div class="kpi-label">Participação</div>
+      <div class="kpi-value">10%</div>
+      <div class="kpi-detail">Contribuições em fóruns, autoavaliação e interação com colegas</div>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="dot" style="background:var(--red)"></span> Referências Bibliográficas e Documentais</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--accent)"></span> Documentos normativos</div>
+    <ul>
+      <li>BRASIL. Ministério da Saúde. Agência Nacional de Vigilância Sanitária. <strong>Resolução RDC nº 216, de 15 de setembro de 2004.</strong> Dispõe sobre Regulamento Técnico de Boas Práticas para Serviços de Alimentação. Brasília, DF: Anvisa, 2004.</li>
+      <li>BRASIL. Ministério da Educação. Conselho Nacional de Educação. <strong>Resolução CNE/CP nº 1, de 5 de janeiro de 2021.</strong> Define as Diretrizes Curriculares Nacionais Gerais para a Educação Profissional e Tecnológica. Diário Oficial da União, Brasília, DF, 6 jan. 2021.</li>
+      <li>WORLD HEALTH ORGANIZATION. <strong>Five Keys to Safer Food Manual.</strong> Geneva: WHO, 2006.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:var(--blue)"></span> Referências acadêmicas</div>
+    <ul>
+      <li>BERGLUND, Zachary; SIMSEK, Senay; FENG, Yaohua. Effectiveness of online food-safety educational programs: a systematic review, random-effects meta-analysis, and thematic synthesis. <strong>Foods</strong>, v. 13, n. 5, art. 794, 2024.</li>
+      <li>CIAVATTA, Maria. Trabalho-Educação: uma unidade epistemológica, histórica e educacional. <strong>Revista Trabalho Necessário</strong>, v. 17, n. 32, p. 132-149, 2019.</li>
+      <li>DELIZOICOV, Demétrio; ANGOTTI, José André; PERNAMBUCO, Marta Maria Castanho Almeida. <strong>Ensino de ciências: fundamentos e métodos.</strong> 3. ed. São Paulo: Cortez, 2009.</li>
+      <li>GIL, Antônio Carlos. <strong>Como elaborar projetos de pesquisa.</strong> 4. ed. São Paulo: Atlas, 2002.</li>
+      <li>MACIEL FILHO, Valdenor Carvalho. <strong>Educação alimentar e nutricional no contexto da Educação Profissional e Tecnológica (EPT).</strong> 2025. 110 f. Dissertação (Mestrado) — IFAL, Maceió, 2025.</li>
+      <li>VIANA, Gustavo G. F.; ARRUDA, Andréia G.; ROSSI, Gabriel A. M. Assessing food safety practices and foodborne illness risk factors in Brazilian households. <strong>PLOS ONE</strong>, v. 20, n. 6, e0325070, 2025.</li>
+      <li>YOUNG, Ian et al. Effectiveness of food handler training and education interventions: a systematic review and meta-analysis. <strong>Journal of Food Protection</strong>, v. 82, n. 10, p. 1714-1728, 2019.</li>
+    </ul>
+  </div>
+
+</div>
+
+</div><!-- .main -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- FOOTER                                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="footer">
+  <p><strong>Manual de Boas Práticas — A Cozinha Doméstica como Espaço de Aprendizagem na EPT a Distância</strong></p>
+  <p style="margin-top:4px">Baseado no Plano de Formação de Joyce Maria Santino de Oliveira — Pós-Graduação em EaD na EPT · IFAL/UAB · 2026</p>
+  <p style="margin-top:4px">Fundamentação: RDC nº 216/2004 (Anvisa) · Resolução CNE/CP nº 1/2021 · Cinco Chaves para uma Alimentação Mais Segura (OMS, 2006)</p>
+  <p style="margin-top:4px">Abordagem pedagógica: Três Momentos Pedagógicos (Delizoicov, Angotti & Pernambuco, 2009)</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SCRIPTS                                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<script>
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+function toggleModulo(id) {
+  const card = document.getElementById(id);
+  const body = card.querySelector('.modulo-body');
+  card.classList.toggle('open');
+  body.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
